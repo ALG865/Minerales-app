@@ -90,7 +90,8 @@ mapas_prod = ('<script>(function(){var m=document.getElementById("produccionMapa
   '<script>(function(){var t=%s;["paisesMapa","produccionMapa"].forEach(function(id){var m=document.getElementById(id);if(!m)return;var p=document.createElement("p");p.className="pista-zoom";p.textContent=t;m.parentNode.insertBefore(p,m.nextSibling);});})();</script>\n' % ('"Pinch with two fingers to zoom in on the map; double-tap to go back"' if salida.endswith("_en.html") else '"Pellizca con dos dedos para ampliar el mapa; doble toque para volver"'))
 i = s.rindex('</body>')
 s = s[:i] + registro + boton_apk + selector + mapas_prod + s[i:]
-s = s[:i] + '<style id="ajustes-movil">\n' + css + '\n</style>\n' + s[i:]
+# Solo en móviles y tabletas: en un ordenador la web se ve igual que el HTML original (usuaria, 4-12-2026).
+s = s[:i] + '<style id="ajustes-movil">\n'+'@media (max-width: 1023px), (hover: none) and (pointer: coarse) {\n'+'' + css + '\n}\n</style>\n' + s[i:]
 salida = sys.argv[2] if len(sys.argv) > 2 else "index.html"
 en = salida.endswith("_en.html")
 if en:
